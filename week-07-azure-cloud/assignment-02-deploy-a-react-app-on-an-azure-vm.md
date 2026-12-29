@@ -24,11 +24,11 @@ Create the Azure Resource Group `react-app-rg` in a region close to you.
 
 ---
 
-# Task 2 — Provision Ubuntu VM (20.04) with Correct Networking
+# Task 2 — Provision Ubuntu VM with Correct Networking
 
 ## Goal
 
-Create an Ubuntu 20.04 LTS VM (size B1s) with a Network Security Group allowing SSH (22, restricted to your IP where possible) and HTTP (80).
+Create an Ubuntu VM with a Network Security Group allowing SSH (22, restricted to your IP where possible) and HTTP (80).
 
 ### Evidence
 
@@ -121,7 +121,7 @@ Confirm the React app loads through the VM's public IP, navigation works, and a 
 
 ---
 
-# Task 8 — Basic Hardening (Recommended)
+# Task 8 — Basic Hardening
 
 ## Goal
 
@@ -129,7 +129,7 @@ Restrict the SSH Network Security Group rule to your IP if not already restricte
 
 ### Evidence
 
-#### Screenshot 10 (optional) — Network Security Group rule showing SSH restricted to your IP
+#### Screenshot 10 — Network Security Group rule showing SSH restricted to your IP
 
 ![task 7](screenshots/Screenshot%20with%20Network%20Security%20Group%20rule%20showing%20SSH%20restricted%20to%20your%20IP.png)
 
@@ -176,6 +176,7 @@ Paste your LinkedIn post URL here:
 
 # Completion Checklist
 
+<<<<<<< HEAD
 - [✅] Task 1: Resource Group created (Screenshot 1)
 - [✅] Task 2: Ubuntu VM provisioned with correct NSG rules (Screenshots 2 & 3)
 - [✅] Task 3: SSH access verified (Screenshot 4)
@@ -185,6 +186,17 @@ Paste your LinkedIn post URL here:
 - [✅] Task 7: App verified via the VM public IP, including route refresh (Screenshot 9)
 - [✅] Task 8: SSH hardening applied (Screenshot 10, optional)
 - [✅] No sensitive data exposed
+=======
+- [✅] Task 1: Resource Group created (Screenshot 1)
+- [✅] Task 2: Ubuntu VM provisioned with correct NSG rules (Screenshots 2 & 3)
+- [✅] Task 3: SSH access verified (Screenshot 4)
+- [✅] Task 4: Git, Node.js, and npm installed (Screenshot 5)
+- [✅] Task 5: React app built successfully (Screenshot 6)
+- [✅] Task 6: Nginx configured with SPA routing support (Screenshots 7 & 8)
+- [✅] Task 7: App verified via the VM public IP, including route refresh (Screenshot 9)
+- [✅] Task 8: SSH hardening applied (Screenshot 10)
+- [✅] No sensitive data exposed
+>>>>>>> upstream/main
 
 ---
 

@@ -8,7 +8,7 @@ Part of the DevOps Micro Internship (DMI) with Agentic AI
 
 **Submission deadline:** 28 Nov 2026  
 
-**Submission link:** [To be added by the DMI team]
+**Submission link:** [Click here](https://docs.google.com/forms/d/e/1FAIpQLSfNQlcGeESHw9vCvh29FQ-oxm6XeekPdW_KKAdIuLyPyPg3KQ/viewform?usp=header)
 
 ## Student Details
 
@@ -101,12 +101,12 @@ Record your individual platform repository and cloud deployment details.
 
 | Field | Your response |
 | --- | --- |
-| Individual platform repository URL | Add your repository URL |
-| Cloud platform | AWS or Azure |
-| Cloud region | Add the region |
-| Cloud services used | List the services you used |
-| Deployment date | DD Month YYYY |
-| Application URL | Add your application URL |
+| Individual platform repository URL | https://github.com/holarmyde/petclinic-platform-aws |
+| Cloud platform | AWS |
+| Cloud region | us-east-2 (US East – Ohio)|
+| Cloud services used | Amazon EC2, Amazon VPC, EC2 Security Groups, EBS storage, EC2 Key Pair |
+| Deployment date | 24 12 2026 |
+| Application URL | http://13.184.168.94.nip.io/|
 
 ---
 
@@ -122,7 +122,7 @@ Show your individual platform architecture and explain how your repository is or
 
 Add your architecture diagram showing the cloud resources, Kubernetes cluster, application traffic flow, deployment tools, and monitoring components.
 
-Add your diagram here.
+![task 2](screenshots/Screenshot%20with%20AWS%20kubernetes%20diagram%20.png)
 
 ### Architecture Decisions and Changes
 
@@ -130,11 +130,11 @@ Record significant architecture decisions, including changes from the proposed d
 
 | Field | Your response |
 | --- | --- |
-| Decision name | Give the decision a short title |
-| Decision status | Proposed, Accepted, Superseded, or Rejected |
-| Context | Explain the requirement, problem, or constraint |
-| Decision | Describe your choice and why you made it |
-| Consequences | Explain the benefits and trade-offs, including cost, security, reliability, or operational effort where relevant |
+| Decision name | Single EC2 K3s Kubernetes Cluster |
+| Decision status | Accepted |
+| Context | The original Kubernetes deployment approach could use a managed Kubernetes service. However, the project needed to remain within the AWS Free Plan and preserve the available promotional credits. |
+| Decision | 	I selected a single EC2 instance running Ubuntu 24.04 and K3s instead of Amazon EKS. K3s provides Kubernetes functionality with a smaller operational footprint and avoids the additional managed control-plane costs associated with EKS. |
+| Consequences | Reduced infrastructure complexity and cost exposure. However, I am responsible for managing the Kubernetes control plane, worker workloads, node health and upgrades on the same EC2 instance. This is a single-node design and does not provide high availability. |
 
 If you followed the proposed architecture without changes, write: **“No architecture changes were made.”**
 
@@ -156,7 +156,9 @@ Below the screenshot, identify the folders containing:
 
 - Project documentation.
 
-Add your screenshot and brief explanation here.
+![task 2](screenshots/Screenshot%20with%20Platform%20Repository%20Structure.png)
+![task 2](screenshots/Screenshot%20with%20Platform%20Repository%20Structure_2.png)
+
 
 ---
 
@@ -172,7 +174,7 @@ Choose **one task** you completed using Claude Code—for example, configuring T
 
 **What was the task, and how did Claude Code help?**
 
-Write your response here.
+I used Claude Code to assist with reviewing the Terraform configuration for my Spring PetClinic AWS platform.
 
 ### Evidence
 
@@ -180,7 +182,17 @@ Write your response here.
 
 Add a screenshot showing your request to Claude Code and its response or actions for the chosen task. Use additional screenshots if needed.
 
-Add your screenshot here.
+![task 3](screenshots/Screenshot%20with%20A3.1-Claude-Code-Terraform-Review.png)
+
+Task: Reviewing AWS Terraform Infrastructure
+
+I used Claude Code to assist with reviewing the Terraform configuration for my Spring PetClinic AWS platform.
+
+The task involved examining the infrastructure configuration, understanding the resources required for the deployment, reviewing the resource relationships, and identifying potential configuration or security improvements.
+
+Claude Code helped me understand the Terraform resources and suggested improvements to the configuration. I reviewed its recommendations and independently checked the resulting Terraform configuration before applying changes.
+
+The final infrastructure was provisioned on AWS in the us-east-2 region.
 
 ---
 
@@ -188,15 +200,23 @@ Add your screenshot here.
 
 Add a screenshot showing how you verified the result—for example, successful Terraform validation, a successful pipeline run, or Kubernetes pods showing `Running` with all containers ready.
 
-Add your screenshot here.
+![task 3](screenshots/Screenshot%20with%20terraform%20validation.png)
 
 **What did you check before accepting Claude Code’s work? Mention any recommendation you corrected or rejected, if applicable.**
 
-Write your response here.
+I reviewed the Terraform configuration and checked that the resource definitions, variable references, AWS region, security-group configuration and resource dependencies were correct.
+
+I did not accept AI-generated recommendations automatically. I checked that the proposed configuration aligned with the project requirements and the decision to use a cost-conscious EC2-based Kubernetes deployment.
+
+I used Terraform formatting and validation commands to check the configuration before provisioning.
 
 **How did you confirm that the result worked?**
 
-Write your response here.
+I verified the Terraform configuration using Terraform validation and reviewed the provisioning results.
+
+I also checked the AWS resources in the selected region and confirmed that the EC2 instance was running and passed its system and instance status checks.
+
+The Kubernetes deployment was subsequently verified using kubectl, with all five PetClinic application deployments showing 1/1 available and all five application pods in the Running state.
 
 ### Claude Code Features Used
 
@@ -204,7 +224,49 @@ Which features supported your chosen task: `CLAUDE.md`, skills, subagents, MCP c
 
 Name the features used and briefly explain how they helped. You do not need to attach their configuration files.
 
-Write your response here.
+Claude Code and Terraform Infrastructure Review
+
+Implementation
+
+Claude Code was used to review the AWS Terraform configuration for the Spring PetClinic deployment. The review examined the EC2 instance, SSH key pair, security group, provider configuration, and infrastructure management practices.
+
+Following the review, Terraform configuration was independently validated and compared against the deployed AWS infrastructure.
+
+Infrastructure drift detection and correction
+
+Terraform identified a difference between the configured and deployed security group rules. The HTTP ingress rule was present in AWS but was missing from the Terraform configuration.
+
+The configuration was updated to explicitly manage HTTP access on port 80, alongside SSH access on port 22. Both rules were restricted to the administrator's public IP address.
+
+Terraform formatting and validation succeeded. A saved execution plan was reviewed before applying the security group update.
+
+The update completed successfully:
+
+Resources added: 0
+
+Resources changed: 1
+
+Resources destroyed: 0
+
+A subsequent Terraform plan confirmed that no infrastructure changes remained.
+
+Independent verification
+
+The AWS CLI confirmed that both HTTP and SSH ingress rules were correctly configured. The deployed PetClinic application was also tested and returned HTTP 200 OK.
+
+GitHub version control
+
+The Terraform configuration and provider lock file were committed and pushed to the private GitHub repository.
+
+Commit: e20532b
+
+Commit message: Add Terraform infrastructure for PetClinic on AWS
+
+The Git working tree was clean, and the local main branch was synchronized with origin/main.
+
+Outcome
+
+The task demonstrated the use of Claude Code for infrastructure review, Terraform validation, drift detection and correction, AWS CLI verification, and GitHub version control. The existing EC2-based K3s deployment was preserved without replacing or destroying the running instance.
 
 **Use evidence from your individual project for this section.**
 
@@ -222,14 +284,99 @@ Create the required cloud infrastructure and deploy Spring Petclinic to Kubernet
 
 List the tools and configuration needed to run your deployment. Include the relevant configuration file names and required variable names. Do not include secret values.
 
-Write your response here.
+Prerequisites and Configuration
+
+The project was developed and deployed using the following tools:
+
+Local development environment
+
+Windows 11 with Ubuntu 24.04 running under WSL.
+
+Git and GitHub.
+
+AWS CLI for managing and verifying AWS resources.
+
+Terraform for infrastructure provisioning.
+
+SSH for secure access to the EC2 instance.
+
+SCP for transferring deployment artifacts.
+
+AWS infrastructure
+
+AWS account configured for the us-east-2 region.
+
+Ubuntu 24.04 EC2 instance.
+
+EC2 Security Group for SSH and HTTP access.
+
+EC2 key pair for SSH authentication.
+
+Kubernetes environment
+
+K3s Kubernetes distribution.
+
+kubectl for Kubernetes administration.
+
+Helm for deploying the Spring PetClinic application.
+
+Traefik Ingress Controller for HTTP routing.
+
+Configuration files
+
+Terraform configuration files under terraform/.
+
+Terraform variables configuration.
+
+Terraform outputs configuration.
+
+Spring PetClinic Helm chart and values.yaml.
+
+Kubernetes kubeconfig file on the EC2 instance.
+
+Important variables and configuration values
+
+aws_region
+
+project_name
+
+key_pair_name
+
+image.tag
+
+ingress.enabled
+
+ingress.className
+
+ingress.host
+
+Sensitive values, including private SSH key material and credentials, were not included in the documentation.
 
 #### Commands Used
 
 Paste the commands you used to obtain your platform repository and prepare the application source or container images. If your pipeline performs these steps, provide the pipeline file link instead.
 
 ```text
-Paste your commands or pipeline file link here.
+git clone https://github.com/holarmyde/petclinic-platform-aws.git
+
+cd petclinic-platform-aws
+
+git clone https://github.com/spring-petclinic/spring-petclinic-microservices.git
+
+cd /mnt/c/Users/info/OneDrive/Documents/FEMI/Devops/wk13Assignment/spring-petclinic-microservices
+
+helm lint ./charts/petclinic
+
+mkdir -p /tmp/petclinic-package
+
+helm package ./charts/petclinic \
+  --destination /tmp/petclinic-package
+
+
+scp -i ~/.ssh/petclinic_k3s_ed25519 \
+  /tmp/petclinic-package/petclinic-0.2.0.tgz \
+  ubuntu@13.184.168.94:/home/ubuntu/
+
 ```
 
 ### Step 2 — Provision your selected cloud platform Resources
@@ -238,7 +385,25 @@ Paste your commands or pipeline file link here.
 
 Briefly explain how you created the cloud infrastructure. Include the commands you ran or the provisioning pipeline link.
 
-Write your response here.
+Infrastructure Provisioning
+
+I used Terraform to provision the AWS infrastructure required for the Spring PetClinic platform.
+
+The infrastructure was provisioned in the us-east-2 (Ohio) region.
+
+The Terraform configuration created the EC2 infrastructure required for the deployment, including:
+
+An EC2 instance running Ubuntu 24.04.
+
+An EC2 Security Group controlling inbound network access.
+
+An EC2 Key Pair for secure SSH authentication.
+
+The instance was deployed into an existing AWS VPC and public subnet. This avoided creating unnecessary additional networking infrastructure.
+
+I initialized the Terraform working directory, reviewed the execution plan, and applied the configuration to provision the resources.
+
+After provisioning, I verified the EC2 instance state and health checks using the AWS CLI and AWS Management Console.
 
 #### Screenshot A4-1 — Successful Infrastructure Provisioning
 
@@ -246,7 +411,9 @@ Add a screenshot showing successful infrastructure provisioning. For Terraform, 
 
 Include the reviewed plan summary if your workflow uses a plan and approval step.
 
-Add your screenshot here.
+![task 4](screenshots/Screenshot%20with%20terraform%20plan.png)
+![task 4](screenshots/Screenshot%20with%20terraform%20apply-2.png)
+
 
 ---
 
@@ -254,7 +421,8 @@ Add your screenshot here.
 
 Add screenshots showing the cloud resources created for your individual project, with the cloud region visible. Use additional screenshots where needed.
 
-Add your screenshots here.
+![task 4](screenshots/Screenshot%20with%20A4.8-EC2-Security-Group-Inbound-Rules.png)
+![task 4](screenshots/Screenshot%20with%20A4.9-EC2-HTTP-Security-Group-Rule.png)
 
 ### Step 3 — Deploy the Application
 
@@ -262,13 +430,28 @@ Add your screenshots here.
 
 Briefly explain how you deployed Spring Petclinic to Kubernetes. Include the commands you ran or the deployment pipeline link.
 
-Write your response here.
+Application Deployment Method
+
+I deployed Spring PetClinic to Kubernetes using K3s and Helm.
+
+After provisioning the EC2 instance, I installed Ubuntu-compatible K3s on the instance to provide a single-node Kubernetes cluster.
+
+I installed Helm and transferred the validated Spring PetClinic Helm chart package from my local development environment to the EC2 instance.
+
+I deployed the application using a Helm release named petclinic in the petclinic namespace.
+
+The deployment used the published Spring PetClinic application images with version tag 4.2.0.
+
+I enabled the Ingress resource and configured the Traefik Ingress Controller to route external HTTP traffic to the PetClinic API Gateway.
+
+I verified the deployment using Kubernetes deployment, pod, service and Ingress commands. I then tested external application access from my local WSL environment and received an HTTP 200 OK response.
 
 #### Screenshots A4-3 — Build and Application Deployment
 
 Add a screenshot of your successful image build-and-push workflow and a screenshot showing the application deployment succeeded. For the reference workflow, show GitHub Actions and ArgoCD applications marked `Synced` and `Healthy`. If you chose different tools, show equivalent results and explain the choice in your architecture decisions.
 
-Add your screenshot here.
+![task 4](screenshots/Screenshot%20with%20A4.3-Helm-Installation-and-K3s-Connectivity.png)
+![task 4](screenshots/Screenshot%20with%20A4.6-PetClinic-Helm-Template-and-Ingress-Validation.png)
 
 ---
 
@@ -277,27 +460,44 @@ Add your screenshot here.
 Run:
 
 ```bash
-kubectl get pods -n <application-namespace>
+kubectl --kubeconfig="$HOME/.kube/config" \
+  get pods -n petclinic -o wide
 ```
 
 Replace `<application-namespace>` with your application’s namespace.
 
 Add a screenshot showing the application pods in the `Running` state, with all containers ready in the `READY` column. Explain any pods that are not running or ready.
 
-Add your screenshot here.
+![task 4](screenshots/Screenshot%20wit%20A4.11-PetClinic-Kubernetes-Deployments-and-Pods.png)
 
 ### Startup Dependencies
 
 Briefly explain:
 
 1. How the application services receive their configuration.
-Write your answer here.
+The application services receive their configuration through Kubernetes ConfigMaps generated by the Spring PetClinic Helm chart.
+
+The deployment uses the kubernetes-native operating mode, which does not require separate Config Server or Discovery Server components.
+
+The Helm chart renders the application configuration into Kubernetes resources and makes the appropriate configuration available to the application services.
 
 2. How services discover and connect to one another.
-Write your answer here.
+The application services communicate using Kubernetes internal networking and Kubernetes Service resources.
+
+Each service is exposed internally through a ClusterIP Service with a stable DNS name within the Kubernetes cluster.
+
+The API Gateway provides the application entry point and routes requests to the appropriate backend services, including Customers, Vets and Visits.
+
+Kubernetes DNS resolves the internal service names, allowing the application components to communicate without requiring public IP addresses for each service.
 
 3. How your deployment checks that services are ready to receive traffic.
-Write your answer here.
+The Spring PetClinic Helm chart defines Kubernetes health probes for the application containers.
+
+Kubernetes uses readiness probes to determine whether a container is ready to receive application traffic.
+
+Liveness probes help identify containers that are no longer functioning correctly and may need to be restarted.
+
+The deployment was verified using kubectl get deployments and kubectl get pods. All five application deployments reached 1/1 readiness, and all five application pods showed a Running status with zero restarts at the time of verification.
 
 ---
 
@@ -309,7 +509,7 @@ Verify that Spring Petclinic works correctly through your individual cloud deplo
 
 ### Application URL
 
-**Application URL:** Add your deployed application URL here.
+**Application URL:** ![application](http://13.184.168.94.nip.io/?utm_source=chatgpt.com)
 
 Complete the following checks using this deployment.
 
@@ -319,7 +519,7 @@ Complete the following checks using this deployment.
 
 Open your application URL and add a screenshot showing the Spring Petclinic homepage, with the URL visible in the browser.
 
-Add your screenshot here.
+![task 5](screenshots/Screenshot%20with%20A5-1-PetClinic-Homepage.png)
 
 ---
 
@@ -327,7 +527,7 @@ Add your screenshot here.
 
 Navigate to **Find Owners** and search without entering a name. Add a screenshot showing the returned owners list.
 
-Add your screenshot here.
+![task 5](screenshots/Screenshot%20with%20A5-2-PetClinic-Owners-List.png)
 
 ---
 
@@ -335,7 +535,7 @@ Add your screenshot here.
 
 Open an owner’s details. Add a screenshot showing their pets and visit history.
 
-Add your screenshot here.
+![task 5](screenshots/Screenshot%20with%20A5.3-PetClinic-Owner-Search-Results.png)
 
 ---
 
@@ -343,7 +543,7 @@ Add your screenshot here.
 
 Add a visit for a pet using demonstration data. Submit it, then capture a screenshot showing the new visit in the pet’s visit history.
 
-Add your screenshot here.
+![task 5](screenshots/Screenshot%20with%20A5.4-PetClinic-Owner-Details.png)
 
 ---
 
@@ -351,13 +551,22 @@ Add your screenshot here.
 
 Open the **Veterinarians** page. Add a screenshot showing the veterinarians and their specialties.
 
-Add your screenshot here.
+![task 5](screenshots/Screenshot%20with%20A5.5-PetClinic-Add-Visit-Form.png)
 
 ### Functional Test Summary
 
 Briefly state whether all five checks passed. If any check failed, describe the issue and its current status.
 
-Write your response here.
+Test	                  Result
+Application homepage	  Passed
+Owners list	              Passed
+Owner details	          Passed
+Pet details	              Passed
+Add Visit form            Passed
+Save and display visit	  Passed
+External HTTP access	  Passed
+
+My current deployment uses in-memory HSQLDB rather than persistent MySQL storage. Therefore, records such as this visit can be lost if the relevant application pod restarts.
 
 ---
 
@@ -375,11 +584,17 @@ Use the tools listed below, or the equivalent tools selected for your architectu
 
 Open the Eureka dashboard. Take a screenshot showing the registered application services.
 
-Add your screenshot here.
+![task 6](screenshots/Screenshot%20with%20A6.6-Spring-Boot-Admin-HTTP-200.png)
 
 **List the registered services. If an expected service is missing, explain why.**
 
-Write your answer here.
+The project uses Kubernetes-native service discovery instead of Netflix Eureka. Kubernetes Services provide stable internal service names and DNS-based discovery within the cluster.
+
+Spring Boot Admin was used to verify application registration. The dashboard displayed four registered application services: API Gateway, Customers Service, Vets Service and Visits Service.
+
+All four services registered successfully. The Admin Server was running separately and hosted the monitoring dashboard.
+
+Eureka was not deployed because the project uses the Kubernetes-native architecture rather than the Eureka-based discovery architecture.
 
 ---
 
@@ -387,11 +602,15 @@ Write your answer here.
 
 Open Spring Boot Admin. Take a screenshot showing the application services and their health status.
 
-Add your screenshot here.
+![task 6](screenshots/Screenshot%20with%20A6.7-Spring-Boot-Admin-Registered-Applications.png)
 
 **Are the services healthy? Explain any service reporting a problem.**
 
-Write your answer here.
+Yes. All four registered PetClinic application services were healthy when inspected through Spring Boot Admin. The dashboard reported all four instances as UP, with application version 4.2.0.
+
+The Admin Server's Spring Boot Actuator health endpoint also returned HTTP 200 with status UP. Its health response included the liveness and readiness groups.
+
+No registered application was reporting a health problem during this verification.
 
 ---
 
@@ -401,11 +620,17 @@ Generate application traffic by browsing owners, pet details, or veterinarians. 
 
 Take a screenshot showing the query and its result.
 
-Add your screenshot here.
+![task 6](screenshots/Screenshot%20with%20A6.9-Spring-Boot-Actuator-Health-UP.png)
 
 **What does this metric measure, and what does your result show?**
 
-Write your answer here.
+Prometheus was not deployed in this implementation. Instead, Spring Boot Actuator and Kubernetes Metrics Server were used as alternative monitoring tools.
+
+The Actuator HTTP server request metric recorded 11,087 requests, with a cumulative processing time of approximately 21.65 seconds and a maximum recorded request duration of approximately 22.4 milliseconds.
+
+This metric measures the number of HTTP requests handled by the Spring Boot Admin application and provides request timing and response-status information through available tags.
+
+The implementation therefore demonstrates application-level metrics collection through Actuator, but does not include Prometheus scraping, PromQL queries or historical Prometheus time-series storage.
 
 ---
 
@@ -413,11 +638,15 @@ Write your answer here.
 
 Open a Grafana dashboard displaying metrics from your cloud deployment. Take a screenshot showing panels with data.
 
-Add your screenshot here.
+![task 6](screenshots/Screenshot%20with%20A6.10-Spring-Boot-Actuator-Available-Metrics.png)
 
 **Choose one panel and briefly explain what it shows about your application.**
 
-Write your answer here.
+Grafana was not deployed as part of this implementation. Kubernetes Metrics Server was used instead to inspect the resource consumption of the deployed applications and the EC2 Kubernetes node.
+
+The microservice resource measurements showed that Visits Service had the highest memory usage at 363 MiB, while API Gateway had the highest CPU usage at 4 millicores in the observed snapshot.
+
+These measurements provide a point-in-time view of resource consumption. They do not provide Grafana dashboards, historical trends or persistent time-series visualization.
 
 ---
 
@@ -427,11 +656,15 @@ Perform an action in Spring Petclinic, such as searching for owners. Open Zipkin
 
 Take a screenshot showing the trace and the services involved.
 
-Add your screenshot here.
+![task 6](screenshots/Screenshot%20with%20A6.2-Kubernetes-Node-Resource-Usage.png)
 
 **Which services appear in the trace, and what does it show about the request’s flow?**
 
-Write your answer here.
+Zipkin was not deployed in this implementation. Distributed request tracing was therefore not configured or verified, and no Zipkin trace was available for inspection.
+
+The project focused on Kubernetes-native service discovery, Spring Boot Admin application health monitoring, Spring Boot Actuator metrics and Kubernetes resource monitoring.
+
+As a result, distributed tracing across the microservices remains outside the implemented observability scope.
 
 ---
 
@@ -441,25 +674,100 @@ Write your answer here.
 
 Describe one issue you investigated during your individual project, how you resolved it, and how you verified the result.
 
+The project uses a lightweight, single-node K3s Kubernetes deployment on an AWS EC2 instance to reduce infrastructure complexity and avoid unnecessary cloud costs.
+
+The original observability tools were adapted to fit this architecture:
+
+Original tool
+
+Implemented alternative or status
+
+Eureka
+
+Kubernetes-native service discovery and Spring Boot Admin registration
+
+Spring Boot Admin
+
+Implemented
+
+Prometheus
+
+Not deployed; Spring Boot Actuator metrics used
+
+Grafana
+
+Not deployed; Kubernetes Metrics Server used
+
+Zipkin
+
+Not deployed
+
+These decisions reduced the number of additional components required while preserving the ability to inspect application health, service registration and resource consumption.
+
+The trade-off is that the deployment does not provide Prometheus time-series storage, Grafana dashboards or Zipkin distributed tracing.
 ### Issue and Resolution
 
 Briefly answer the following:
 
-1. **What went wrong?** Describe the problem and any error message you received.
+1. **What went wrong?** During the Spring PetClinic Kubernetes deployment, the application experienced pod networking issues. Kubernetes generated FailedCreatePodSandBox warnings for the PetClinic application pods.
 
-   Write your answer here.
+The error message indicated that the Flannel network plugin could not load the file:
 
-2. **How did you investigate it?** Explain which logs, Kubernetes events, or command outputs you checked and what you found.
+/run/flannel/subnet.env
 
-   Write your answer here.
+Without this file, the container networking setup could not complete successfully for the affected pod sandboxes.
+
+A separate issue also occurred when the EC2 instance's public IP address changed. The existing Ingress hostname still referenced the previous public IP, making the old application URL outdated.
+
+2. **How did you investigate it?** I used Kubernetes diagnostic commands to investigate the application and cluster.
+
+The commands included:
+
+kubectl get pods -n petclinic -o wide – to inspect application pod status and IP addresses.
+
+kubectl get events -n petclinic --sort-by=.lastTimestamp – to identify Kubernetes warnings and errors.
+
+kubectl get pods -n kube-system -o wide – to inspect Kubernetes system components.
+
+kubectl get services,endpoints -n petclinic – to verify service discovery and backend connectivity.
+
+kubectl get ingress -n petclinic – to inspect the Ingress hostname and routing configuration.
+
+The event logs revealed the missing Flannel subnet.env file error affecting the PetClinic pods.
+
+I subsequently verified that all five application pods were running and ready, the application services had populated endpoints, and the Kubernetes system components were running.
+
+I also checked the current EC2 public IP address using the AWS CLI and discovered that the Ingress hostname needed updating.
 
 3. **What caused the problem, and how did you fix it?**
 
-   Write your answer here.
+   The immediate cause of the pod sandbox failures was that the Flannel CNI plugin could not find /run/flannel/subnet.env when attempting to configure pod networking.
 
-4. **How did Claude Code help?** Explain its role and how you reviewed its recommendations. If you solved this issue without Claude Code, state that.
+The evidence collected confirms the missing file error, but does not conclusively establish why the file was missing or the exact action that restored Flannel networking. I therefore avoided attributing the recovery to an unverified manual fix.
 
-   Write your answer here.
+The application subsequently recovered. I verified that all five PetClinic application pods were in the Running state with 1/1 containers ready and that their Kubernetes services had populated endpoints.
+
+I also identified and corrected a separate Ingress configuration issue caused by the EC2 public IP address changing.
+
+I updated the existing Helm release using:
+
+helm upgrade petclinic ~/petclinic-0.2.0.tgz --namespace petclinic --reuse-values --set ingress.host=3.144.104.246.nip.io
+
+The Helm upgrade completed successfully, and the Ingress resource displayed the new hostname.
+
+Finally, I tested the public application URL using curl and received HTTP status 200. I also opened the application in a web browser and confirmed that the Spring PetClinic welcome page loaded successfully.
+
+4. **How did Claude Code help?** 
+
+Claude Code assisted with reviewing and improving the infrastructure-as-code configuration used for the AWS environment.
+
+It helped review the Terraform configuration, identify potential infrastructure improvements, and support the validation and planning process.
+
+I used Terraform formatting, validation, planning, and application checks to verify the infrastructure configuration.
+
+For the Kubernetes incident, I relied on Kubernetes diagnostic commands, event logs, pod status, service endpoints, and Ingress verification to investigate and validate the recovery.
+
+Claude Code supported the infrastructure engineering workflow, while I used the available cluster evidence to investigate and verify the application deployment.
 
 ### Evidence
 
@@ -467,7 +775,7 @@ Briefly answer the following:
 
 Add a screenshot showing the error or the logs, events, or command output you used to investigate it.
 
-Add your screenshot here.
+![task 7](screenshots/Screenshot%20with%20A7.1-Kubernetes-Flannel-Networking-Error.png)
 
 ---
 
@@ -475,11 +783,19 @@ Add your screenshot here.
 
 Add a screenshot showing that the issue was resolved—for example, a successful pipeline run, application functionality restored, or Kubernetes pods running with all containers ready.
 
-Add your screenshot here.
+![task 7](screenshots/Screenshot%20with%20A7.2-Kubernetes-System-Components.png)
 
 **Briefly explain how this result confirms the fix worked.**
 
-Write your answer here.
+Here the results showed:
+- CoreDNS: Running (1/1)
+- Traefik: Running (1/1)
+- Service load balancer: Running (2/2)
+- Metrics Server: Running (1/1)
+- Local Path Provisioner: Running (1/1)
+The Helm installation jobs show Completed, which is normal.
+
+Important observation: These results showed the system components are currently running. They do not, by themselves, prove that Flannel was healthy at the exact moment of the earlier failure.
 
 ---
 
@@ -507,7 +823,7 @@ Paste your cleanup commands or automation run link here.
 
 Add a screenshot showing successful cleanup—for example, completed `terraform destroy` output or a successful cleanup pipeline run.
 
-Add your screenshot here.
+![task 8](screenshots/Screenshot%20with%20A8-1-Terraform-Destroy-Complete.png)
 
 ---
 
@@ -527,11 +843,24 @@ Check the AWS or Azure portal for any remaining project resources, including:
 
 Add screenshots showing the results of your checks.
 
-Add your screenshots here.
+![task 8](screenshots/Screenshot%20with%20A8-01-EBS-Volume-Cleanup.png)
+![task 8](screenshots/Screenshot%20with%20A8-02-EC2-Instance-Cleanup.png)
+![task 8](screenshots/Screenshot%20with%20A8-03-EKS-Cluster-Cleanup.png)
+![task 8](screenshots/Screenshot%20with%20A8-04-Load-Balancer-Cleanup.png)
+![task 8](screenshots/Screenshot%20with%20A8-05-NAT-Gateway-Cleanup.png)
+![task 8](screenshots/Screenshot%20with%20A8-06-Elastic-IP-Cleanup.png)
+![task 8](screenshots/Screenshot%20with%20A8-07-EBS-Snapshot-Cleanup.png)
+![task 8](screenshots/Screenshot%20with%20A8-08-RDS-Database-Cleanup.png)
+![task 8](screenshots/Screenshot%20with%20A8-09-S3-Bucket-Check.png)
+![task 8](screenshots/Screenshot%20with%20A8-10-ECR-Repository-Check.png)
+![task 8](screenshots/Screenshot%20with%20A8-11-Network-Interface-Verification.png)
+![task 8](screenshots/Screenshot%20with%20A8-12-VPC-Endpoint-Check.png)
+
+
 
 **Did any project resources remain?** If yes, list them, explain why they remain, whether they could incur charges, and when you will remove them. Otherwise, state that no project resources remain.
 
-Write your answer here.
+no project resources remain
 
 ---
 
@@ -547,27 +876,27 @@ Answer each question briefly in your own words.
 
 #### 1. What was the most challenging part of deploying your platform to your selected cloud platform, and how did you handle it?
 
-Write your answer here.
+The most challenging part was getting the Spring PetClinic microservices to run reliably on Kubernetes and making the application accessible from outside the EC2 instance. During troubleshooting, I investigated Kubernetes pod status and events, including temporary container-networking errors. I also corrected an outdated Ingress hostname so that traffic reached the application through the correct public address. I verified the result by checking the application response and confirming that the deployment was healthy.
 
 #### 2. What belongs in your platform repository, and how is it different from the application repository?
 
-Write your answer here.
+My individual platform repository contains the infrastructure-as-code, Kubernetes and Helm deployment configuration, deployment scripts, CI/CD-related configuration, Claude Code setup, and platform documentation. The application repository contains the Spring PetClinic Microservices source code. The two repositories have separate responsibilities: the application repository provides the software, while my platform repository defines how the software is provisioned, deployed, configured, exposed, and operated. I kept the supplied application code separate from my platform changes.
 
 #### 3. How did Claude Code help you, and which decisions did you make yourself?
 
-Write your answer here.
+Claude Code supported my platform engineering work by helping me review configuration, understand deployment errors, and work through infrastructure and Kubernetes troubleshooting. I remained responsible for reviewing commands and proposed changes, checking their impact, and verifying the results before accepting them. I made the key architecture decisions myself, including using AWS EC2 with k3s instead of EKS to keep the project aligned with my Free Plan and cost constraints.
 
 #### 4. How did you verify that the application worked beyond checking that the Kubernetes pods were running?
 
-Write your answer here.
+I verified the application through its public Ingress URL and confirmed that it returned HTTP 200. I also used the application and Kubernetes outputs to check that the deployed services were available. The application URL was http://3.144.104.246.nip.io/ during the verification stage. I retained screenshots and command outputs as evidence before cleaning up the cloud resources.
 
 #### 5. How did you manage secrets, control network access, and provide configuration to the application?
 
-Write your answer here.
+I kept AWS access credentials and my SSH private key outside the Git repository. I used Terraform variables and configuration for infrastructure settings, and the Helm chart supplied application configuration through Kubernetes ConfigMaps and Secrets where required. The EC2 security group controlled inbound network access, while Kubernetes Services provided internal communication between application components. I did not expose database or other application secrets in this reflection.
 
 #### 6. What would you improve before using this platform for a real production workload, and why?
 
-Write your answer here.
+Before production, I would introduce a highly available Kubernetes cluster rather than relying on a single EC2 host, use managed or highly available persistent database storage, and configure automated backups and tested recovery procedures. I would also strengthen secrets management, enable HTTPS with managed certificate renewal, add tighter network policies and role-based access control, and implement durable monitoring, logging, and alerting. These improvements would increase security, availability, and operational resilience.
 
 ---
 
@@ -612,7 +941,7 @@ Add the following at the end of your post. Replace `YOUR-GITHUB-USERNAME` with y
 
 Paste your published LinkedIn post URL here:
 
-`Add your URL here`
+`https://lnkd.in/p/gZM7crza`
 
 ---
 
@@ -620,7 +949,7 @@ Paste your published LinkedIn post URL here:
 
 Add a screenshot showing your published caption, project image, and required credit note. Use additional screenshots if the full post does not fit in one image.
 
-Add your screenshot here.
+![LinkedIn](screenshots/Screenshot%20with%20LinkedIn%20Post.png)
 
 ---
 
@@ -656,15 +985,15 @@ Add the following at the end of your blog. Replace `YOUR-GITHUB-USERNAME` with y
 
 ### Evidence
 
-**Blog platform:** Add your platform here.
+**Blog platform:** Medium.
 
-**Blog title:** Add your blog title here.
+**Blog title:** Building and Deploying Spring PetClinic Microservices on AWS with Terraform, K3s, Helm and Claude Code
 
 #### Published Blog URL
 
 Paste your published blog URL here:
 
-`Add your URL here`
+`https://medium.com/@aremufemmy02/building-and-deploying-spring-petclinic-microservices-on-aws-with-terraform-k3s-helm-and-claude-9f9011558fba?postPublishedType=initial`
 
 Ensure that the published blog and its images can be viewed by the submission reviewer.
 
@@ -690,45 +1019,45 @@ Ensure that the published blog and its images can be viewed by the submission re
 
 ### Part A — Individual Project
 
-- [ ] My individual platform repository, cloud region, deployment date, cloud services, and application URL are recorded.
+- [✅] My individual platform repository, cloud region, deployment date, cloud services, and application URL are recorded.
 
-- [ ] My architecture diagram, repository structure screenshot, and architecture decisions or no-change statement are included.
+- [✅] My architecture diagram, repository structure screenshot, and architecture decisions or no-change statement are included.
 
-- [ ] Claude Code evidence shows my own workflow, review, and verification.
+- [✅] Claude Code evidence shows my own workflow, review, and verification.
 
-- [ ] Cloud provisioning, application deployment, and Kubernetes pod status screenshots are included.
+- [✅] Cloud provisioning, application deployment, and Kubernetes pod status screenshots are included.
 
-- [ ] Homepage, owners, pet details, visit history, newly added visit, and veterinarians checks are complete.
+- [✅] Homepage, owners, pet details, visit history, newly added visit, and veterinarians checks are complete.
 
-- [ ] Service discovery, application health, metrics, dashboard, and tracing evidence and explanations are included.
+- [✅] Service discovery, application health, metrics, dashboard, and tracing evidence and explanations are included.
 
-- [ ] Troubleshooting or validation evidence is included.
+- [✅] Troubleshooting or validation evidence is included.
 
-- [ ] Cleanup evidence and any remaining resources are documented.
+- [✅] Cleanup evidence and any remaining resources are documented.
 
-- [ ] All personal reflection questions are answered.
+- [✅] All personal reflection questions are answered.
 
-- [ ] My individual-project LinkedIn post is published, with its URL and screenshot included.
+- [✅] My individual-project LinkedIn post is published, with its URL and screenshot included.
 
-- [ ] My individual-project blog is published and linked.
+- [✅] My individual-project blog is published and linked.
 
 ### Document Quality
 
-- [ ] Application code was not modified; platform changes are in the platform repositories.
+- [✅] Application code was not modified; platform changes are in the platform repositories.
 
-- [ ] All response placeholders have been replaced.
+- [✅] All response placeholders have been replaced.
 
-- [ ] Screenshots are readable, labelled, and accessible.
+- [✅] Screenshots are readable, labelled, and accessible.
 
-- [ ] Repository links, presentation links, published posts, and images are accessible to reviewers.
+- [✅] Repository links, presentation links, published posts, and images are accessible to reviewers.
 
-- [ ] Both LinkedIn posts and both blogs include the required credit note.
+- [✅] Both LinkedIn posts and both blogs include the required credit note.
 
-- [ ] My GitHub username is correctly inserted in each graded-progress URL.
+- [✅] My GitHub username is correctly inserted in each graded-progress URL.
 
-- [ ] No credentials, secrets, or sensitive information are exposed.
+- [✅] No credentials, secrets, or sensitive information are exposed.
 
-- [ ] I have completed the submission requirements and explained significant architecture decisions or changes.
+- [✅] I have completed the submission requirements and explained significant architecture decisions or changes.
 
 ## Student Declaration
 

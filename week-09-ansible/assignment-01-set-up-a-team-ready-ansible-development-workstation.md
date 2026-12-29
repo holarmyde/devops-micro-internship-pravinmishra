@@ -150,6 +150,24 @@ Document the completed Ansible workstation setup and create a reusable checklist
 
 ---
 
+# Task 9 — Share Your Progress on WhatsApp
+
+## Goal
+
+Publish a WhatsApp Status showing a screenshot of your active Python virtual environment and Ansible version, a short caption about what you completed and learned, and your personal DMI progress link.
+
+Get your progress link from **DMI Leaderboard → Your name → Share your progress**.
+
+### Evidence
+
+#### Screenshot 13 — Published WhatsApp Status showing your Ansible workstation screenshot, caption, and personal DMI progress link
+
+Add your screenshot here.
+
+> **Privacy Note:** Do not display private keys, credentials, private messages, phone numbers, or other sensitive information.
+
+---
+
 # Assignment Questions
 
 Answer the following in your own words:
@@ -206,6 +224,7 @@ Confirm that the following files are included in your assignment workspace:
 
 # Completion Checklist
 
+<<<<<<< HEAD
 - [✅] Task 1: `ansible-onboarding` workspace created
 - [✅] Task 1: Git initialized on the `main` branch
 - [✅] Task 1: `.gitignore` created
@@ -233,6 +252,36 @@ Confirm that the following files are included in your assignment workspace:
 - [✅] All 12 required screenshots are included
 - [✅] Assignment questions are answered
 - [✅] No sensitive information is exposed
+=======
+- [✅] Task 1: `ansible-onboarding` workspace created
+- [✅] Task 1: Git initialized on the `main` branch
+- [✅] Task 1: `.gitignore` created
+- [✅] Task 2: Python virtual environment created
+- [✅] Task 2: Virtual environment activated
+- [✅] Task 2: Ansible installed inside `.venv`
+- [✅] Task 2: `ansible-lint`, `yamllint`, and `pre-commit` installed
+- [✅] Task 2: `requirements.txt` created
+- [✅] Task 3: Required VS Code extensions installed
+- [✅] Task 3: VS Code uses the Python interpreter from `.venv`
+- [✅] Task 3: `.vscode/settings.json` created
+- [✅] Task 3: `.editorconfig` created
+- [✅] Task 4: `ansible.cfg` created
+- [✅] Task 4: Ansible loads `ansible.cfg` from the project directory
+- [✅] Task 5: ED25519 SSH key exists
+- [✅] Task 5: SSH private key has not been exposed
+- [✅] Task 5: SSH key loaded into the SSH agent
+- [✅] Task 5: `~/.ssh/config` contains the required settings
+- [✅] Task 5: `~/.ssh/known_hosts` exists
+- [✅] Task 6: Git identity configured correctly
+- [✅] Task 6: Pre-commit hooks installed
+- [✅] Task 7: `pre-commit run --all-files` completes successfully
+- [✅] Task 8: `README.md` contains your full name and workstation details
+- [✅] Task 8: “New Machine? Do This” checklist contains 10–12 items
+- [✅] Task 9: WhatsApp Status published with the workstation screenshot, caption, and DMI progress link
+- [✅] All 13 required screenshots are included
+- [✅] Assignment questions are answered
+- [✅] No sensitive information is exposed
+>>>>>>> upstream/main
 
 ---
 
