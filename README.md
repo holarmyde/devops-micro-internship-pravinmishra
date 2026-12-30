@@ -104,11 +104,11 @@ This is not a course. It is an internship-style program — real deployments, re
  Week 11 → Docker 
  [![Week 11 – Docker](./badges/week-11.svg)](./week-11-docker/)
 
- Week 12 → Kubernetes -->
+ Week 12 → Kubernetes 
  [![Week 12 – K8s](./badges/week-12.svg)](./week-12-kubernetes/)
 
-<!-- Week 13 → Final Project / Capstone -->
-<!-- [![Week 13 – Capstone](./badges/week-13.svg)](./week-13-final-project/) -->
+ Week 13 → Final Project / Capstone
+[![Week 13 – Capstone](./badges/week-13.svg)](./week-13-final-project/)
 
 *Complete a week → uncomment the badge → watch your stack grow.*
 
@@ -144,7 +144,7 @@ This is not a course. It is an internship-style program — real deployments, re
 | 10 | Azure DevOps (CI/CD) | ✅ Completed | ✅ Solved | https://www.linkedin.com/posts/oluwafemi-aremu-a85ab4197_devops-azuredevops-agenticai-share-7524224994470440960-3dVQ/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC5CRAUBiD9hmJ-VjKBPuiy5dtrdA6AJQDk | https://medium.com/@aremufemmy02/automating-azure-deployments-with-terraform-ansible-and-azure-devops-building-dual-ci-cd-07362af41cb9 |
 | 11 | Docker | ✅ Completed | ✅ Solved | https://www.linkedin.com/posts/oluwafemi-aremu-a85ab4197_devops-docker-dockercompose-share-7522867871220166656-J24q/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC5CRAUBiD9hmJ-VjKBPuiy5dtrdA6AJQDk | https://medium.com/@dadsummercodingclass/deploying-a-containerized-book-review-application-on-azure-using-docker-compose-a-hands-on-devops-126d4aed60f9 |
 | 12 | Kubernetes | ✅ Completed | ✅ Solved | https://www.linkedin.com/posts/oluwafemi-aremu-a85ab4197_azure-aks-kubernetes-share-7523849275533881345-anek/ | https://medium.com/@dadsummercodingclass/understanding-kubernetes-nodeport-services-exposing-applications-and-troubleshooting-pod-d0ed6126ec02 |
-| 13 | Final Project | ⬜ Not Started | ⏳ Pending | — | — |
+| 13 | Final Project | ✅ Completed  | ✅ Solved | https://lnkd.in/p/gZM7crza | https://medium.com/@aremufemmy02/building-and-deploying-spring-petclinic-microservices-on-aws-with-terraform-k3s-helm-and-claude-9f9011558fba?postPublishedType=initial |
 
 **Status:** ⬜ Not Started &nbsp;|&nbsp; 🔄 In Progress &nbsp;|&nbsp; ✅ Completed<br>
 **Assignment:** ⏳ Pending &nbsp;|&nbsp; ✅ Solved
