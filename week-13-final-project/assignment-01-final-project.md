@@ -941,7 +941,7 @@ Add the following at the end of your post. Replace `YOUR-GITHUB-USERNAME` with y
 
 Paste your published LinkedIn post URL here:
 
-`https://lnkd.in/p/gZM7crza`
+`https://www.linkedin.com/posts/oluwafemi-aremu-a85ab4197_dmibypravinmishra-devops-agenticai-ugcPost-7543469284380012544-OjV2/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC5CRAUBiD9hmJ-VjKBPuiy5dtrdA6AJQDk`
 
 ---
 
